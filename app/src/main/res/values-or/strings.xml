@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">NALCO CONNECT</string>
+    
+    <!-- User Roles & Designations -->
+    <string name="role_regular_employee">ସାଧାରଣ କର୍ମଚାରୀ</string>
+    <string name="role_shift_manager">ସିଫ୍ଟ ମ୍ୟାନେଜର</string>
+    <string name="role_master_admin">ମାଷ୍ଟର ଆଡମିନ</string>
+    <string name="designation_helper">କାର୍ଯ୍ୟକାରୀ ସହାୟକ</string>
+    <string name="designation_engineer">ପ୍ରକ୍ରିୟା ଯନ୍ତ୍ରୀ</string>
+    
+    <!-- Departments -->
+    <string name="dept_smelter">ସ୍ମେଲଟର ପ୍ଲାଣ୍ଟ</string>
+    <string name="dept_cpp">କ୍ୟାପ୍ଟିଭ୍ ପାୱାର ପ୍ଲାଣ୍ଟ</string>
+    <string name="dept_refinery">ଆଲୁମିନା ରିଫାଇନେରୀ</string>
+    <string name="dept_mining">මାଇନ୍ସ ଡିଭିଜନ</string>
+    
+    <!-- Labels -->
+    <string name="label_employee_id">କର୍ମଚାରୀ ଆଇଡି</string>
+    <string name="label_department">বিଭାଗ</string>
+    <string name="label_designation">ପଦବୀ</string>
+    <string name="label_geofence">ଜିଓଫେନ୍ସ କେନ୍ଦ୍ର</string>
+    <string name="label_language">ପସନ୍ଦିତ ଭାଷା</string>
+    
+    <!-- Modules & Sections -->
+    <string name="title_dashboard">ନାଲକୋ ଡ୍ୟାସବୋର୍ଡ</string>
+    <string name="title_attendance">ଉପସ୍ଥିତି ଟ୍ରାକର</string>
+    <string name="title_leaves">ଛୁଟି ପରିଚାଳନା</string>
+    <string name="title_leave_portal">ଛୁଟି ପୋର୍ଟାଲ୍</string>
+    <string name="title_township_grievance">ଟାଉନସିପ୍ ଏବଂ ଅଭିଯୋଗ</string>
+    <string name="title_complaints">ଅଭିଯୋଗ ଓ ପ୍ରତିକାର</string>
+    <string name="title_emergency">ଜରୁରୀକାଳୀନ କାର୍ଯ୍ୟାନୁଷ୍ଠାନ ପ୍ରତିକ୍ରିୟା</string>
+    
+    <!-- Attendance States -->
+    <string name="status_present">ଉପସ୍ଥିତ</string>
+    <string name="status_absent">ଅନୁପସ୍ଥିତ</string>
+    <string name="status_on_leave">ଛୁଟିରେ</string>
+    <string name="geofence_valid">ଜିଓଫେନ୍ସ ସତ୍ୟାପିତ</string>
+    <string name="geofence_invalid">ଜିଓଫେନ୍ସ ବାହାରେ</string>
+    
+    <!-- Grievance/Complaint Categories -->
+    <string name="category_civil">ସିଭିଲ୍ ରକ୍ଷଣାବେକ୍ଷଣ</string>
+    <string name="category_electrical">ବୈଦ୍ୟୁତିକ ରକ୍ଷଣାବେକ୍ଷଣ</string>
+    <string name="category_plumbing">ପ୍ଲମ୍ବିଂ କାର୍ଯ୍ୟ</string>
+    
+    <!-- Status Common -->
+    <string name="status_pending">ଅନୁମୋଦନ ବାକି ଅଛି</string>
+    <string name="status_approved">ଅନୁମୋଦିତ</string>
+    <string name="status_rejected">ପ୍ରତ୍ୟାଖ୍ୟାତ / ବନ୍ଦ</string>
+    <string name="status_active">ସକ୍ରିୟ ପ୍ରତିକ୍ରିୟา</string>
+    <string name="status_resolved">ସମାଧାନ ହୋଇଛି</string>
+    
+    <!-- Alerts & Validation Errors -->
+    <string name="err_invalid_employee_id">ଅମାନ୍ୟ କର୍ମଚାରୀ ଆଇଡି | ଫର୍ମାଟ୍ ଅନୁସାରେ (E/S/M ପରେ ଅଙ୍କ, ଯେପରିକି E001) ହେବା ଉଚିତ୍ |</string>
+    <string name="err_unauthorized">ପ୍ରବେଶ ଅନୁମତି ନାହିଁ | ଅପର୍ଯ୍ୟାପ୍ତ RBAC ଅଧିକାର ସ୍ତର |</string>
+    <string name="msg_emergency_triggered">ଜରୁରୀକାଳୀନ SOS ଟୋକନ୍ ଜାରି କରାଗଲା! ପ୍ରକୃତ ସମୟର ଟେଲିମେଟ୍ରି ପ୍ରସାରଣ ଚାଲିଛି...</string>
+
+    <!-- Kanban -->
+    <string name="kanban_pending">ବକେୟା</string>
+    <string name="kanban_in_progress">ପ୍ରଗତିରେ ଅଛି</string>
+    <string name="kanban_resolved">ସମାଧାନ ହୋଇଛି</string>
+    <string name="kanban_assign">କାର୍ଯ୍ୟ ନ୍ୟସ୍ତ କରନ୍ତୁ</string>
+    <string name="kanban_resolve">କାର୍ଯ୍ୟ ସମାଧାନ କରନ୍ତୁ</string>
+</resources>

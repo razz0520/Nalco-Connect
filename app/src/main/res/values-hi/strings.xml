@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">NALCO CONNECT</string>
+    
+    <!-- User Roles & Designations -->
+    <string name="role_regular_employee">नियमित कर्मचारी</string>
+    <string name="role_shift_manager">शिफ्ट प्रबंधक</string>
+    <string name="role_master_admin">मुख्य प्रशासक</string>
+    <string name="designation_helper">परिचालन सहायक</string>
+    <string name="designation_engineer">प्रक्रिया अभियंता</string>
+    
+    <!-- Departments -->
+    <string name="dept_smelter">स्मेल्टर संयंत्र</string>
+    <string name="dept_cpp">कैप्टिव पावर प्लांट</string>
+    <string name="dept_refinery">एल्युमिना रिफाइनरी</string>
+    <string name="dept_mining">खान प्रभाग</string>
+    
+    <!-- Labels -->
+    <string name="label_employee_id">कर्मचारी आईडी</string>
+    <string name="label_department">विभाग</string>
+    <string name="label_designation">पदनाम</string>
+    <string name="label_geofence">जियोफेंस केंद्र</string>
+    <string name="label_language">पसंदीदा भाषा</string>
+    
+    <!-- Modules & Sections -->
+    <string name="title_dashboard">नालको डैशबोर्ड</string>
+    <string name="title_attendance">उपस्थिति ट्रैकर</string>
+    <string name="title_leaves">अवकाश प्रबंधन</string>
+    <string name="title_leave_portal">छुट्टी पोर्टल</string>
+    <string name="title_township_grievance">टाउनशिप और शिकायतें</string>
+    <string name="title_complaints">शिकायत और शिकायतें</string>
+    <string name="title_emergency">आपातकालीन कार्रवाई प्रतिक्रिया</string>
+    
+    <!-- Attendance States -->
+    <string name="status_present">उपस्थित</string>
+    <string name="status_absent">अनुपस्थित</string>
+    <string name="status_on_leave">छुट्टी पर</string>
+    <string name="geofence_valid">जियोफेंस सत्यापित</string>
+    <string name="geofence_invalid">जियोफेंस के बाहर</string>
+    
+    <!-- Grievance/Complaint Categories -->
+    <string name="category_civil">सिविल रखरखाव</string>
+    <string name="category_electrical">विद्युत रखरखाव</string>
+    <string name="category_plumbing">नलसाजी कार्य</string>
+    
+    <!-- Status Common -->
+    <string name="status_pending">अनुमोदन लंबित</string>
+    <string name="status_approved">स्वीकृत</string>
+    <string name="status_rejected">अस्वीकृत / बंद</string>
+    <string name="status_active">सक्रिय प्रतिक्रिया</string>
+    <string name="status_resolved">हल किया गया</string>
+    
+    <!-- Alerts & Validation Errors -->
+    <string name="err_invalid_employee_id">अमान्य कर्मचारी आईडी। प्रारूप पैटर्न (E/S/M के बाद अंक, जैसे, E001) से मेल खाना चाहिए।</string>
+    <string name="err_unauthorized">पहुंच अस्वीकृत। अपर्याप्त आरबीएसी विशेषाधिकार स्तर।</string>
+    <string name="msg_emergency_triggered">आपातकालीन एसओएस टोकन जारी किया गया! रीयल-टाइम टेलीमेट्री प्रसारित की जा रही है...</string>
+
+    <!-- Kanban -->
+    <string name="kanban_pending">लंबित</string>
+    <string name="kanban_in_progress">प्रगति पर</string>
+    <string name="kanban_resolved">समाधान हो गया</string>
+    <string name="kanban_assign">कार्य सौंपें</string>
+    <string name="kanban_resolve">कार्य हल करें</string>
+</resources>

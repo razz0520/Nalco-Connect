@@ -1,0 +1,8 @@
+{
+  "name": "NALCO CONNECT",
+  "description": "Central Cloud Hub Specification v2.0 - Attendance, Leave, SOS, Quarter & Grievances Portal",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

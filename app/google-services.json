@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "273388535813",
+    "project_id": "nalco-connect-30374",
+    "storage_bucket": "nalco-connect-30374.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273388535813:android:dcad888eb56818cd909c6c",
+        "android_client_info": {
+          "package_name": "com.example"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-mV0ua7-szaC8FmXIvunVPS3uOKQpYoI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

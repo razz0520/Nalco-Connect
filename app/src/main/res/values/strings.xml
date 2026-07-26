@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Nalco Connect</string>
+    
+    <!-- User Roles & Designations -->
+    <string name="role_regular_employee">Regular Employee</string>
+    <string name="role_shift_manager">Shift Manager</string>
+    <string name="role_master_admin">Master Admin</string>
+    <string name="designation_helper">Operations Helper</string>
+    <string name="designation_engineer">Process Engineer</string>
+    
+    <!-- Departments -->
+    <string name="dept_smelter">Smelter Plant</string>
+    <string name="dept_cpp">Captive Power Plant</string>
+    <string name="dept_refinery">Alumina Refinery</string>
+    <string name="dept_mining">Mines Division</string>
+    
+    <!-- Labels -->
+    <string name="label_employee_id">Employee ID</string>
+    <string name="label_department">Department</string>
+    <string name="label_designation">Designation</string>
+    <string name="label_geofence">Geofence Center</string>
+    <string name="label_language">Preferred Language</string>
+    
+    <!-- Modules & Sections -->
+    <string name="title_dashboard">Nalco Dashboard</string>
+    <string name="title_attendance">Attendance Tracker</string>
+    <string name="title_leaves">Leave Management</string>
+    <string name="title_leave_portal">Leave Portal</string>
+    <string name="title_township_grievance">Township &amp; Grievances</string>
+    <string name="title_complaints">Grievance &amp; Complaints</string>
+    <string name="title_emergency">Emergency Action Response</string>
+    
+    <!-- Attendance States -->
+    <string name="status_present">Present</string>
+    <string name="status_absent">Absent</string>
+    <string name="status_on_leave">On Leave</string>
+    <string name="geofence_valid">Geofence Verified</string>
+    <string name="geofence_invalid">Outside Geofence</string>
+    
+    <!-- Grievance/Complaint Categories -->
+    <string name="category_civil">Civil Maintenance</string>
+    <string name="category_electrical">Electrical Maintenance</string>
+    <string name="category_plumbing">Plumbing Works</string>
+    
+    <!-- Status Common -->
+    <string name="status_pending">Pending Approval</string>
+    <string name="status_approved">Approved</string>
+    <string name="status_rejected">Rejected / Closed</string>
+    <string name="status_active">Active Response</string>
+    <string name="status_resolved">Resolved</string>
+    
+    <!-- Alerts & Validation Errors -->
+    <string name="err_invalid_employee_id">Invalid Employee ID. Format must match pattern (E/S/M followed by digits, e.g., E001).</string>
+    <string name="err_unauthorized">Access Denied. Insufficient RBAC privilege level.</string>
+    <string name="msg_emergency_triggered">Emergency SOS Token Issued! Broadcasting real-time telemetry...</string>
+
+    <!-- Kanban -->
+    <string name="kanban_pending">PENDING</string>
+    <string name="kanban_in_progress">IN PROGRESS</string>
+    <string name="kanban_resolved">RESOLVED</string>
+    <string name="kanban_assign">Assign Task</string>
+    <string name="kanban_resolve">Resolve Task</string>
+
+    <string name="title_master_admin_hub">MASTER ADMIN ANALYTICS HUB</string>
+    <string name="label_total_turnout">Total Active Turnout: 87.5% On-Site</string>
+    <string name="label_mines">Panchpatmali Bauxite Mines</string>
+    <string name="label_refinery">Alumina Refinery</string>
+    <string name="label_smelter">Smelter Potlines</string>
+    <string name="label_maint_status">Live Maintenance Status</string>
+    <string name="label_pending_tickets">3 Pending Tickets</string>
+    <string name="label_in_progress_tasks">2 In-Progress Tasks</string>
+
+    <string name="title_kanban_board">TOWNSHIP &amp; MAINTENANCE KANBAN BOARD</string>
+    <string name="kanban_pending_title">PENDING</string>
+    <string name="kanban_in_progress_title">IN PROGRESS</string>
+    <string name="kanban_resolved_title">RESOLVED / APPROVED</string>
+    <string name="kanban_action_start">Start / Assign</string>
+    <string name="kanban_action_resolve">Resolve / Approve</string>
+
+    <string name="dms_high_risk_zone">HIGH-RISK ZONE ACTIVE</string>
+    <string name="dms_check_in_required">Check-in required in: %1$02d:%2$02d</string>
+    <string name="dms_unresponsive_sos">UNRESPONSIVE! SOS in %1$ds</string>
+    <string name="dms_confirm_safety">Confirm On-Site Safety</string>
+
+    <string name="compass_distance">Distance to target: %1$d meters</string>
+    <string name="audio_play">Play Ambient Audio</string>
+    <string name="audio_pause">Pause Ambient Audio</string>
+    <string name="audio_no_payload">No audio payload available</string>
+
+    <!-- Phase D Custom Strings -->
+    <string name="tab_kanban">Kanban Board</string>
+    <string name="tab_quarters">Quarters</string>
+    <string name="tab_forms">Maintenance Form</string>
+    <string name="kanban_lodged">LODGED</string>
+    <string name="kanban_dispatched">DISPATCHED</string>
+    <string name="quarter_type_iv">Type-IV</string>
+    <string name="quarter_type_v">Type-V</string>
+    <string name="quarter_type_i">Type-I</string>
+    <string name="quarter_type_ii">Type-II</string>
+    <string name="form_emp_id">Employee ID</string>
+    <string name="form_emp_name">Employee Name</string>
+    <string name="form_quarter_auto">Quarter Number (Auto)</string>
+    <string name="form_issue_desc">Issue Description</string>
+    <string name="btn_submit_grievance">Submit Grievance</string>
+    <string name="btn_dispatch_tech">Dispatch Technician</string>
+    <string name="btn_mark_resolved">Mark as Satisfactorily Resolved</string>
+    <string name="txt_escalated">ESCALATED</string>
+    <string name="viewer_title">Designation-Restricted Quarters Viewer</string>
+    <string name="select_housing">Select Eligible Housing Type</string>
+    <string name="req_quarters">Request Quarters</string>
+    <string name="btn_acknowledge">ACKNOWLEDGE</string>
+    <string name="worker">Worker</string>
+    <string name="status">Status</string>
+    <string name="live_coord">Live Coordinates</string>
+</resources>

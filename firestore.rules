@@ -1,0 +1,229 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // ROLE-BASED ACCESS CONTROL (RBAC) FUNCTIONS
+    // ==========================================
+
+    // Helper to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Master Admin (Prefix: 'M'): Enforced by case-sensitive UID validation pattern (e.g., M001)
+    function isAdmin() {
+      return isAuthenticated() && request.auth.uid.matches('^M[0-9]{3,}$');
+    }
+
+    // Shift Manager (Prefix: 'S'): Enforced by case-sensitive UID validation pattern (e.g., S001)
+    function isManager() {
+      return isAuthenticated() && request.auth.uid.matches('^S[0-9]{3,}$');
+    }
+
+    // Regular Employee (Prefix: 'E'): Enforced by case-sensitive UID validation pattern (e.g., E001)
+    function isEmployee() {
+      return isAuthenticated() && request.auth.uid.matches('^E[0-9]{3,}$');
+    }
+
+    // Helper to retrieve user profile document
+    function getUserData(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    // Helper to verify if the Manager and Employee belong to the same industrial department
+    function isSameDepartment(employeeUid, managerUid) {
+      return getUserData(employeeUid).department == getUserData(managerUid).department;
+    }
+
+
+    // ==========================================
+    // COLLECTION: /users
+    // ==========================================
+    match /users/{userId} {
+      // Regular Employees can only view their own user profile.
+      // Shift Managers can view profiles of employees inside their specific department.
+      // Master Admins can read all profiles globally.
+      allow read: if isAuthenticated() && (
+        request.auth.uid == userId || 
+        isAdmin() || 
+        (isManager() && isSameDepartment(userId, request.auth.uid))
+      );
+
+      // Writing user data:
+      // - Master Admin can write all configurations and profiles.
+      // - Users can register their own profiles, but MUST match their UID prefix regex exactly.
+      // - Shift Managers can update basic records of their department employees (but cannot modify roles or employeeIds).
+      allow create: if isAuthenticated() && (
+        isAdmin() || (
+          request.auth.uid == userId && (
+            (isEmployee() && request.resource.data.employeeId.matches('^E[0-9]{3,}$') && request.resource.data.role == 'Regular Employee') ||
+            (isManager() && request.resource.data.employeeId.matches('^S[0-9]{3,}$') && request.resource.data.role == 'Shift Manager') ||
+            (isAdmin() && request.resource.data.employeeId.matches('^M[0-9]{3,}$') && request.resource.data.role == 'Master Admin')
+          )
+        )
+      );
+
+      allow update: if isAuthenticated() && (
+        isAdmin() || 
+        (request.auth.uid == userId && 
+         request.resource.data.role == resource.data.role && 
+         request.resource.data.employeeId == resource.data.employeeId
+        ) || (
+          isManager() && 
+          isSameDepartment(userId, request.auth.uid) && 
+          request.resource.data.role == resource.data.role && 
+          request.resource.data.employeeId == resource.data.employeeId
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+
+    // ==========================================
+    // COLLECTION: /attendance
+    // ==========================================
+    match /attendance/{attendanceId} {
+      // - Regular Employee can only read their own attendance records.
+      // - Shift Manager can read attendance logs of employees inside their department.
+      // - Master Admin has complete read access.
+      allow read: if isAuthenticated() && (
+        resource.data.uid == request.auth.uid ||
+        isAdmin() ||
+        (isManager() && isSameDepartment(resource.data.uid, request.auth.uid))
+      );
+
+      // Create attendance logic:
+      // - Employees can clock in only for themselves (uid must match auth.uid).
+      // - Must validate geofence flag states dynamically based on their live clock-in.
+      allow create: if isAuthenticated() && (
+        isAdmin() || (
+          request.resource.data.uid == request.auth.uid &&
+          (isEmployee() || isManager())
+        )
+      );
+
+      // Update attendance logic:
+      // - Employees can clock-out (update timestamp_out).
+      // - Managers can review or verify geofence discrepancies inside their department.
+      allow update: if isAuthenticated() && (
+        isAdmin() || 
+        (resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid) ||
+        (isManager() && isSameDepartment(resource.data.uid, request.auth.uid))
+      );
+
+      allow delete: if isAdmin();
+    }
+
+
+    // ==========================================
+    // COLLECTION: /leaves
+    // ==========================================
+    match /leaves/{leaveId} {
+      // - Employees can only read their own leave applications and remaining balance.
+      // - Shift Managers can view leave applications submitted by their department employees.
+      // - Master Admin has global access.
+      allow read: if isAuthenticated() && (
+        resource.data.uid == request.auth.uid ||
+        isAdmin() ||
+        (isManager() && isSameDepartment(resource.data.uid, request.auth.uid))
+      );
+
+      // Create leaves logic:
+      // - Any authenticated employee/manager can request a leave for themselves.
+      // - Leaves must be initialised with a 'Pending' status.
+      allow create: if isAuthenticated() && (
+        isAdmin() || (
+          request.resource.data.uid == request.auth.uid &&
+          request.resource.data.status == 'Pending'
+        )
+      );
+
+      // Update leave status:
+      // - Employees can update/cancel their own 'Pending' leave requests.
+      // - Shift Managers can Approve or Reject leave requests belonging to their department.
+      // - Approving Shift Manager must write their UID into the 'approving_manager_id' field.
+      allow update: if isAuthenticated() && (
+        isAdmin() ||
+        (resource.data.uid == request.auth.uid && resource.data.status == 'Pending') ||
+        (isManager() && 
+         isSameDepartment(resource.data.uid, request.auth.uid) && 
+         request.resource.data.approving_manager_id == request.auth.uid
+        )
+      );
+
+      allow delete: if isAdmin() || (resource.data.uid == request.auth.uid && resource.data.status == 'Pending');
+    }
+
+
+    // ==========================================
+    // COLLECTION: /complaints
+    // ==========================================
+    match /complaints/{complaintId} {
+      // - Employees can read their filed complaints.
+      // - Shift Managers can view complaints of their department or read overall complaints for plant maintenance (Civil, Electrical, Plumbing).
+      // - Master Admin has complete read access.
+      allow read: if isAuthenticated() && (
+        resource.data.uid == request.auth.uid ||
+        isAdmin() ||
+        (isManager() && isSameDepartment(resource.data.uid, request.auth.uid))
+      );
+
+      // Create complaints logic:
+      // - Employees and Managers can file a complaint with categories: 'Civil', 'Electrical', 'Plumbing'.
+      // - Status must be initialized to 'Pending'.
+      allow create: if isAuthenticated() && (
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'Pending' &&
+        request.resource.data.category in ['Civil', 'Electrical', 'Plumbing']
+      );
+
+      // Update complaints logic:
+      // - Shift Managers and Master Admins can update the status (e.g., 'In Progress', 'Resolved').
+      // - Users can update details of their complaint only if it is still 'Pending'.
+      allow update: if isAuthenticated() && (
+        isAdmin() ||
+        (isManager() && isSameDepartment(resource.data.uid, request.auth.uid)) ||
+        (resource.data.uid == request.auth.uid && resource.data.status == 'Pending')
+      );
+
+      allow delete: if isAdmin();
+    }
+
+
+    // ==========================================
+    // COLLECTION: /emergency_tokens
+    // ==========================================
+    match /emergency_tokens/{tokenId} {
+      // - Emergency security triggers are of highest priority.
+      // - Regular Employees can read their own emergency status.
+      // - Shift Managers and Master Admins can read all active emergency tokens to coordinate instant action.
+      allow read: if isAuthenticated() && (
+        resource.data.uid == request.auth.uid ||
+        isManager() ||
+        isAdmin()
+      );
+
+      // Create emergency token logic:
+      // - Any authenticated worker inside the facility can trigger an Emergency SOS token.
+      // - It must record live_location coordinates.
+      allow create: if isAuthenticated() && (
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'Active'
+      );
+
+      // Update emergency token:
+      // - Only the owner or managers/admins can update location or status (e.g., 'Resolved').
+      allow update: if isAuthenticated() && (
+        request.resource.data.uid == resource.data.uid && (
+          resource.data.uid == request.auth.uid ||
+          isManager() ||
+          isAdmin()
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+  }
+}

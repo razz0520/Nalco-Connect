@@ -1,0 +1,27 @@
+{
+  "name": "nalco-connect-backend",
+  "version": "1.0.0",
+  "description": "Secure Backend for NALCO Connect - Express, TypeScript, and Security Middlewares",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node src/server.ts"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "axios": "^1.7.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.9",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "typescript": "^5.5.2",
+    "ts-node": "^10.9.2"
+  }
+}
