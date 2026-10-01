@@ -1,32 +1,39 @@
-# NALCO CONNECT
-### Logistics, Workforce Operations & Industrial Safety Platform
-
 <div align="center">
+
+# 🏭 NALCO CONNECT
+
+### Plant Safety, Workforce Attendance & Township Services App
+
+Built during my internship at the **System Department, NALCO, Damanjodi**
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=android&logoColor=white)
-![Clean Architecture](https://img.shields.io/badge/MVVM%20%2F%20Clean%20Architecture-00C853?style=for-the-badge)
+![MVVM](https://img.shields.io/badge/MVVM%20%2F%20Clean%20Architecture-00C853?style=for-the-badge)
 ![Firebase](https://img.shields.io/badge/Firebase%20Firestore%20%26%20FCM-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 ![Android API 26+](https://img.shields.io/badge/Android-API%2026%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
 </div>
 
----
-
-## Executive Summary
-
-**NALCO CONNECT** is a production-grade, enterprise mobile application designed to unify plant safety protocols, geofenced workforce attendance tracking, township logistics, and real-time emergency responses into a cohesive, role-gated mobile ecosystem. Built during a software engineering internship at the **National Aluminium Company Limited (NALCO)**, the platform enforces strict functional boundary isolation across personnel tiers while guaranteeing instantaneous data synchronization across active industrial operations. By leveraging Clean Architecture, reactive state pipelines, and robust safety mechanics, it delivers a highly functional, fault-tolerant MVP tailored for mission-critical enterprise environments.
+> **Status:** Internship prototype (MVP). Not a live system at NALCO.
 
 ---
 
-## 1. Role-Based Portals & Access Control
+## 📌 Overview
 
-To ensure operational integrity and data security across diverse plant sectors, **NALCO CONNECT** implements strict functional and architectural boundary separation between three distinct personnel tiers. Access control is deterministically enforced at both the UI routing layer and the backend repository layer.
+**NALCO Connect** brings plant safety alerts, GPS-based attendance, leave requests, and township complaints into one Android app.
+
+Different people see different screens. An employee, a shift manager, and an admin each get their own portal, and the app limits what each one can see and change.
+
+---
+
+## 1. Role-Based Portals
+
+The app has three types of users. The first letter of the employee ID decides which portal opens.
 
 ```
 +-----------------------------------------------------------------------------------+
 |                                 NALCO CONNECT                                     |
-|                            Enterprise Gateway & RBAC                              |
+|                                 Login + Role Check                                |
 +-------------------------+-------------------------------+-------------------------+
                           |                               |
                           v                               v
@@ -34,10 +41,10 @@ To ensure operational integrity and data security across diverse plant sectors, 
             |    Regular Employee       |   |      Shift Manager        |
             |    Portal ('E' Series)    |   |    Portal ('M' Series)    |
             +---------------------------+   +---------------------------+
-            | • Geofenced Clock-In      |   | • Attendance Approvals    |
-            | • Leave Balance & Forms   |   | • Leave Pipeline Review   |
-            | • Quarters / Grievances   |   | • SOS Acknowledgment      |
-            | • One-Tap SOS & Hide Alert|   | • Ground Team Dispatch    |
+            | • Clock-In inside plant   |   | • Attendance Approvals    |
+            | • Leave Balance & Forms   |   | • Leave Request Review    |
+            | • Quarters / Complaints   |   | • SOS Acknowledgment      |
+            | • One-Tap SOS & Hide Alert|   | • Response Team Dispatch  |
             +---------------------------+   +---------------------------+
                                           |
                                           v
@@ -45,107 +52,109 @@ To ensure operational integrity and data security across diverse plant sectors, 
                             |       Master Admin        |
                             |    Portal ('A' Series)    |
                             +---------------------------+
-                            | • Quarters Allotment Engine|
-                            | • 3-Column Kanban Board   |
-                            | • Plant-Wide Broadcasting |
-                            | • Master System Audit Logs|
-                            | • Global SOS Revocation   |
+                            | • Quarters Allotment      |
+                            | • 3-Column Complaint Board|
+                            | • Plant-Wide Broadcasts   |
+                            | • System Audit Logs       |
+                            | • Close SOS for Everyone  |
                             +---------------------------+
 ```
 
-### 📱 Regular Employee Portal (`E` Series)
-Tailored for daily operational efficiency, personal logistics, and immediate safety signaling for on-ground workforce members:
-*   **Geofenced Clock-In & Time Tracking**: Automatically validates employee GPS coordinates against designated NALCO facility polygon boundaries before authorizing shift clock-in/out logs.
-*   **Leave Applications & Balance History**: Real-time tracking of Casual, Medical, and Earned leave balances, complete with an intuitive submission form and historical audit timeline.
-*   **Quarters & Grievance Forms**: Seamless submission of township maintenance requests, facility complaints, and housing inquiries with direct camera/photo attachment support.
-*   **One-Tap SOS Trigger with Local Banner Suppression**: A dedicated high-priority emergency panic button that instantly broadcasts GPS telemetry. Includes a client-side **"Hide Alert"** suppression toggle that clears local screen obstruction while preserving active emergency status in the cloud.
+### 📱 Regular Employee (`E` Series)
 
-### 👨‍💼 Shift Manager Portal (`M` Series)
-Engineered for supervisory oversight, departmental workflow management, and rapid emergency triage:
-*   **Department Attendance Roster Approvals**: Comprehensive supervisory view of shift attendance rosters, enabling managers to review, validate, or flag geofence anomalies for their assigned units.
-*   **Hierarchical Leave Pipeline Reviews**: Streamlined approval and rejection workflow for subordinate leave requests, automatically updating employee balance ledgers upon processing.
-*   **Real-Time SOS Acknowledgment & Ground Response Team Dispatchment**: Instantaneous intake of emergency broadcast beacons from departmental staff. Managers can acknowledge active alerts and assign dedicated on-ground rescue teams with real-time status logging.
+- **GPS Clock-In:** Checks that you are inside the plant area before you can clock in or out.
+- **Leave:** Apply for Casual, Medical, and Earned leave. See your balance and history.
+- **Quarters & Complaints:** Submit township maintenance and housing requests, with photo attachment.
+- **One-Tap SOS:** Sends your live GPS location to managers and admins.
+- **Hide Alert:** Hides the SOS banner on your own phone so you can keep using the app. The alert stays active for everyone else.
 
-### 👑 Master Admin Portal (`A` Series)
-Designed for high-level governance, township administration, system-wide broadcasting, and global security override:
-*   **Township Quarters Allotment Engine**: Enterprise-level administration tool for managing employee housing grades, processing vacancy queues, and executing quarters allotments.
-*   **Maintenance & Grievances Management (3-Column Kanban Board)**: An interactive visual management board categorizing township and facility tickets across three distinct operational states:
-    *   `LODGED`: Newly submitted grievances awaiting triage.
-    *   `DISPATCHED`: Maintenance crew assigned and work in progress.
-    *   `RESOLVED`: Verified completion with resolution audit notes.
-*   **Plant-Wide Personnel Broadcasting Engine**: Author and push rich, urgent enterprise notifications across FCM topics (e.g., all-hands safety notices, shift changes, or plant maintenance alerts).
-*   **Master System Audit Logs**: Immutable chronological ledger tracking all system transactions, security events, authentication handshakes, and administrative overrides.
-*   **Exclusive Global Emergency SOS Revocation Overlay**: Executive command interface granting Master Admins the sole authority to globally resolve and terminate active SOS incident alerts across all enterprise client devices once ground safety is confirmed.
+### 👨‍💼 Shift Manager (`M` Series)
 
----
+- **Attendance Approvals:** Review the team's attendance and flag location problems.
+- **Leave Approvals:** Approve or reject leave requests. The employee's leave balance updates automatically.
+- **SOS Response:** Receive alerts, acknowledge them, and assign a ground response team.
 
-## 2. Key Engineering & Architectural Highlights
+### 👑 Master Admin (`A` Series)
 
-NALCO CONNECT was architected not merely as a functional prototype, but as a robust, scalable engineering achievement that embodies industry best practices in mobile development.
-
-### 🔐 Dynamic Prefix-Based RBAC
-Instead of relying on fragile client-side toggles or insecure role flags, the application implements an automated, deterministic parsing engine based on enterprise employee ID prefixes (`E`, `M`, `A`). During authentication, the repository layer parses the credential prefix to dynamically inject the appropriate navigation graph, scope ViewModel state, and enforce Firestore document read/write boundaries. This guarantees complete UI and data isolation between regular workforce personnel and administrative executives.
-
-### 🛡️ Asynchronous State & Recomposition Guards
-In a complex Jetpack Compose environment, race conditions during asynchronous user profile hydration can lead to severe UI glitches or fatal recomposition crashes. NALCO CONNECT implements strict null-check guards, sealed interface UI states (`Loading`, `Success`, `Error`), and deferred state transitions within ViewModel coroutine scopes. This defensive engineering ensures that UI hierarchies never attempt to render role-gated components until underlying identity tokens and permissions are fully validated and settled.
-
-### ⚡ Real-Time Data Pipeline
-To meet the rigorous safety demands of industrial logistics, static REST polling was completely abandoned in favor of a reactive real-time data pipeline. Powered by Kotlin `StateFlow`, `SharedFlow`, and structured Coroutines paired with Cloud Firestore snapshot listeners, UI components react instantaneously to database mutations. When an SOS alert is triggered or a grievance moves across the Kanban board, every subscribed device updates sub-second without manual refresh cycles.
-
-### 🔕 Local UI Suppression vs. Remote Global State
-A sophisticated architectural distinction is established between **transient client-side UI state** and **persistent global domain state** during emergency operations:
-*   **Local UI Suppression ("Hide Alert")**: When an employee triggers an SOS, an urgent banner overlays their screen. The user can dismiss this visual obstruction locally to continue navigating the app (e.g., to look up emergency evacuation maps or call plant security). This suppression is strictly local to the device's runtime view model.
-*   **Remote Global State**: The underlying Firestore emergency document remains in an `ACTIVE` state across the entire enterprise network. Supervisors and Master Admins continue to track the beacon on their command dashboards until a Master Admin executes an explicit, authenticated database revocation.
-
-### 🌐 Dynamic Multi-Lingual Engine
-Recognizing the linguistic diversity of the NALCO industrial workforce, the platform incorporates a dynamic, runtime language switcher. Built upon reactive resource wrapping, the engine seamlessly toggles the entire application interface between **English (EN)**, **Hindi (HI)**, and **Odia (OR)** without requiring activity recreation or JVM restart, lowering technical barriers for plant workers.
+- **Quarters Allotment:** Manage housing grades, the waiting queue, and allotments.
+- **Complaint Board (3 columns):**
+  - `LODGED`: new complaint, waiting to be picked up
+  - `DISPATCHED`: maintenance crew assigned
+  - `RESOLVED`: work done, with a closing note
+- **Broadcasts:** Send urgent notices to all staff, such as safety alerts or shift changes.
+- **Audit Logs:** A time-ordered record of important actions in the system.
+- **Close SOS:** Only an Admin can end an active SOS alert for all devices.
 
 ---
 
-## 3. Visual Showcase & Diagrams
+## 2. Engineering Highlights
 
-### UI Showcase Table
-The interface is crafted using Jetpack Compose and Material 3 design principles, ensuring high contrast, touch-friendly touch targets for gloved industrial environments, and clear typography.
+### 🔐 Role Check from Employee ID Prefix
+After login, the app reads the first letter of the employee ID (`E`, `M`, `A`). It then opens the right screens, loads the right data, and applies the matching Firestore rules. This keeps employee screens and admin screens separate.
 
-| 📱 Regular Employee | 👨‍💼 Shift Manager | 👑 Master Admin |
-| :---: | :---: | :---: |
-| `screen_emp_dashboard.png`<br><br>**Geofenced Attendance & SOS Trigger**<br>*Clean operational dashboard featuring one-tap geofence validation, leave balance overview, and the central panic button.* | `screen_mgr_roster.png`<br><br>**Roster Approvals & Emergency Dispatch**<br>*Supervisory command interface displaying real-time departmental attendance rosters and SOS triage cards.* | `screen_admin_kanban.png`<br><br>**3-Column Grievance Kanban & Audit Logs**<br>*High-density executive view featuring interactive drag-and-drop grievance management and system broadcasts.* |
+### 🛡️ Safe Loading of User Data
+User profile data loads asynchronously. If the screen draws before it finishes, it can crash or show the wrong role's screen. To prevent this, the app:
+- uses null checks
+- uses three UI states: `Loading`, `Success`, `Error`
+- delays showing role-based screens until the profile and permissions are ready
+
+### ⚡ Real-Time Updates
+The app does not poll the server. It listens to Firestore changes using `StateFlow`, `SharedFlow`, and Coroutines. When an SOS is raised or a complaint moves across the board, connected devices update without a manual refresh.
+
+### 🔕 Hide Alert vs. Real Alert State
+During an emergency, the screen state and the real alert state are kept separate:
+
+- **Hide Alert (local):** The employee dismisses the banner on their own phone. They can then check evacuation maps or call plant security.
+- **Alert status (shared):** The alert stays `ACTIVE` in Firestore. Managers and admins keep seeing it until an Admin closes it.
+
+### 🌐 Three Languages
+The interface switches between **English, Hindi, and Odia** inside the app, without restarting it. This helps staff who are not comfortable in English.
 
 ---
 
-### System Architecture Diagram
-The application follows a rigorous **5-Tier Clean Architecture** pattern, ensuring strict decoupling between presentation components, business logic, and remote data sources.
+## 3. Screenshots
+
+| 📱 Employee | 👨‍💼 Shift Manager | 👑 Admin |
+|---|---|---|
+| ![Employee](docs/screenshots/screen_emp_dashboard.png) | ![Manager](docs/screenshots/screen_mgr_roster.png) | ![Admin](docs/screenshots/screen_admin_kanban.png) |
+| **Clock-In & SOS** | **Roster & SOS Response** | **Complaint Board & Broadcasts** |
+
+---
+
+## 4. Architecture
+
+The app is split into 5 layers so that UI, logic, and data stay separate.
 
 ```mermaid
 graph TD
-    subgraph Tier1 ["1. Presentation Shell"]
-        UI["Jetpack Compose UI Shell"]
-        Nav["Dynamic Routing & RBAC Host"]
+    subgraph Tier1 ["1. Presentation"]
+        UI["Jetpack Compose UI"]
+        Nav["Navigation & Role Routing"]
     end
 
     subgraph Tier2 ["2. Role Portals"]
-        Emp["Regular Employee Portal (E-Series)"]
-        Mgr["Shift Manager Portal (M-Series)"]
-        Adm["Master Admin Portal (A-Series)"]
+        Emp["Employee Portal (E)"]
+        Mgr["Shift Manager Portal (M)"]
+        Adm["Admin Portal (A)"]
     end
 
-    subgraph Tier3 ["3. Portal Features"]
-        Geo["Geofenced Attendance Engine"]
-        SOS["Emergency SOS & Local Suppression"]
-        Griev["3-Column Grievance Kanban Board"]
-        Roster["Roster Approvals & Leave Pipeline"]
-        Audit["System Audit Logs & Broadcasts"]
+    subgraph Tier3 ["3. Features"]
+        Geo["GPS Attendance"]
+        SOS["SOS & Hide Alert"]
+        Griev["Complaint Board"]
+        Roster["Roster & Leave Approvals"]
+        Audit["Audit Logs & Broadcasts"]
     end
 
-    subgraph Tier4 ["4. State & Repository Layer"]
-        VM["ViewModel Layer (StateFlow & Recomposition Guards)"]
-        Repo["Repository Pattern (Coroutine Dispatchers)"]
+    subgraph Tier4 ["4. State & Data Layer"]
+        VM["ViewModels (StateFlow)"]
+        Repo["Repositories (Coroutines)"]
     end
 
-    subgraph Tier5 ["5. Cloud & Backend Services"]
-        Auth["Firebase Authentication"]
-        DB["Cloud Firestore (Real-Time Snapshot Listeners)"]
-        FCM["Firebase Cloud Messaging (Topic Fan-Out)"]
+    subgraph Tier5 ["5. Firebase"]
+        Auth["Authentication"]
+        DB["Cloud Firestore"]
+        FCM["Cloud Messaging"]
     end
 
     UI --> Nav
@@ -162,130 +171,123 @@ graph TD
     Repo --> Auth & DB & FCM
 ```
 
----
-
-### FCM Emergency SOS Sequence Diagram
-When an industrial safety event occurs, low-latency communication is paramount. This sequence diagram illustrates the real-time notification and topic fan-out flow across multiple devices.
+### SOS Flow
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Emp as Regular Employee (E-Series)
-    participant App as Android Client App
+    actor Emp as Employee (E)
+    participant App as Android App
     participant FS as Cloud Firestore
-    participant FCM as Firebase Cloud Messaging
-    actor Mgr as Shift Manager (M-Series)
-    actor Adm as Master Admin (A-Series)
+    participant FCM as Cloud Messaging
+    actor Mgr as Shift Manager (M)
+    actor Adm as Admin (A)
 
-    Emp->>App: Long-Press SOS Trigger (3 seconds)
-    App->>App: Capture Live GPS Coordinates
-    App->>FS: Write Incident Document (/sos_alerts/{id})
-    activate FS
-    FS-->>App: Acknowledge Write & Trigger Local Alert Banner
-    deactivate FS
+    Emp->>App: Press and hold SOS
+    App->>App: Get live GPS location
+    App->>FS: Save alert in /sos_alerts
+    FS-->>App: Confirm and show alert banner
 
-    note over App: Employee can use Local UI Banner Suppression ("Hide Alert")<br/>without modifying remote global state.
+    note over App: Employee can tap "Hide Alert".<br/>This only hides the banner on their phone.
 
-    FS->>FCM: Trigger Firestore Cloud Function / Event Arc
-    activate FCM
-    FCM->>FCM: Topic Fan-Out ("emergency_alerts")
-    FCM-->>Mgr: Push High-Priority SOS Notification
-    FCM-->>Adm: Push Global Emergency Alert Overlay
-    deactivate FCM
+    FS->>FCM: Trigger notification
+    FCM-->>Mgr: Push SOS notification
+    FCM-->>Adm: Push SOS notification
 
-    Mgr->>FS: Acknowledge & Dispatch Ground Response Team
-    FS-->>App: Real-Time Snapshot Update (Status: DISPATCHED)
-    FS-->>Adm: Update Active Map Coordinator Feed
+    Mgr->>FS: Acknowledge and assign response team
+    FS-->>App: Live update (DISPATCHED)
+    FS-->>Adm: Update dashboard
 
-    Adm->>FS: Execute Exclusive Global Revocation Overlay
-    FS-->>App: Real-Time Snapshot Update (Status: RESOLVED)
-    note over App,Adm: Emergency SOS Revoked Globally Across All Client Portals
+    Adm->>FS: Close the alert
+    FS-->>App: Live update (RESOLVED)
+    note over App,Adm: Alert is closed on all devices
 ```
 
 ---
 
-## 4. Tech Stack & Architecture
+## 5. Tech Stack
 
-NALCO CONNECT leverages modern Android development standards, combining declarative UI frameworks with asynchronous coroutines and cloud-native backend infrastructure.
+| Area | Technology | Used For |
+|---|---|---|
+| **Language** | Kotlin, Coroutines, StateFlow / SharedFlow | 100% Kotlin. Background work with Coroutines. Live UI updates with Flows. |
+| **UI** | Jetpack Compose, Material 3, Custom Virtual Keypad | Declarative screens. A custom on-screen keypad for PIN entry. |
+| **Backend** | Firebase Auth, Cloud Firestore, Cloud Messaging | Login with OTP and reCAPTCHA. Live database with security rules. Push alerts by topic. |
+| **Architecture** | MVVM, Clean Architecture, Repository Pattern | UI, logic, and data kept in separate layers. |
 
-| Category | Technology Stack | Key Implementations & Responsibilities |
-| :--- | :--- | :--- |
-| **Language & Concurrency** | **Kotlin**, **Coroutines**, **StateFlow** / **SharedFlow** | 100% Kotlin codebase. Asynchronous I/O and network operations executed on structured coroutine dispatchers. Reactive UI state management via cold `StateFlow` and event-driven `SharedFlow`. |
-| **UI & Design System** | **Jetpack Compose**, **Material 3**, **Custom Virtual Keypad** | Fully declarative UI built with Material Design 3 tokens. Features custom-rendered components, including an industrial-grade secure virtual keypad for MFA/PIN verification. |
-| **Cloud & Data** | **Firebase Auth**, **Cloud Firestore**, **Firebase Cloud Messaging (FCM)** | Enterprise identity verification with reCAPTCHA/OTP. NoSQL real-time document synchronization with custom security rules. Topic-based push notification fan-out for critical emergency alerts. |
-| **Architecture Pattern** | **MVVM**, **Clean Architecture**, **Repository Pattern** | Strict separation of concerns across Presentation, Domain, and Data layers. Repositories abstract network and local data sources, exposing immutable domain models to ViewModels. |
+More detail:
+- 📄 [ARCHITECTURE.md](ARCHITECTURE.md)
+- 🗄️ [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)
 
 ---
 
-## 5. Getting Started & Local Setup
+## 6. Getting Started
 
-Follow this step-by-step guide to set up the repository, configure the cloud environment, and execute the Android application locally for evaluation and testing.
+### Requirements
+- Android Studio Ladybug (2024.2.1) or newer
+- JDK 17
+- Android SDK 34
+- Minimum Android version: API 26 (Android 8.0)
 
-### Prerequisites
-Ensure your local development environment meets the following specifications before proceeding:
-*   **IDE**: Android Studio Ladybug+ (2024.2.1 or newer)
-*   **Java Development Kit**: JDK 17
-*   **Android SDK**: API Level 34 (Android 14)
-*   **Minimum Target SDK**: API Level 26 (Android 8.0 Oreo)
+### Setup
 
-### 1. Clone the Repository
-Open your terminal and clone the project directory:
+**1. Clone the repo**
 ```bash
-git clone https://github.com/rahulsatpathy/nalco-connect.git
-cd nalco-connect
+git clone https://github.com/razz0520/Nalco-Connect.git
+cd Nalco-Connect
 ```
 
-### 2. Configure Firebase Cloud Project
-To enable authentication, real-time Firestore sync, and push notifications, you must link the client app to a Firebase project:
-1.  Navigate to the [Firebase Console](https://console.firebase.google.com/) and create a new project named **NALCO-Connect-Dev**.
-2.  Register a new Android application with the exact package name: `com.example` (or match the `applicationId` defined in `app/build.gradle.kts`).
-3.  Enable the following Firebase services:
-    *   **Authentication**: Enable Email/Password and Phone (OTP) authentication providers.
-    *   **Cloud Firestore**: Create a Firestore database in Test/Production mode and set up the `/users`, `/attendance`, `/sos_alerts`, and `/grievances` collections.
-    *   **Firebase Cloud Messaging (FCM)**: Enable Cloud Messaging for push notification dispatching.
+**2. Create a Firebase project**
 
-### 3. Add `google-services.json`
-Download the generated configuration file from the Firebase Console and place it directly into the `/app` module directory:
+1. Go to the [Firebase Console](https://console.firebase.google.com/) and create a new project.
+2. Add an Android app. Use the `applicationId` from `app/build.gradle.kts`.
+3. Turn on:
+   - **Authentication** (Email/Password and Phone OTP)
+   - **Cloud Firestore** (collections: `/users`, `/attendance`, `/sos_alerts`, `/grievances`)
+   - **Cloud Messaging**
+4. Deploy the rules from [`firestore.rules`](firestore.rules).
+
+**3. Add `google-services.json`**
+
+Download it from the Firebase Console and place it in the `app/` folder. The app will not build without it.
+
+**4. Build and run**
 ```bash
-# Verify file placement
-ls -l app/google-services.json
+./gradlew assembleDebug
+./gradlew installDebug
 ```
-*(Note: Without this configuration file, Gradle sync and runtime initialization will fail).*
-
-### 4. Build and Run the Project
-1.  Launch **Android Studio Ladybug+** and select **Open existing project**, pointing to the root `nalco-connect` folder.
-2.  Allow Gradle to download dependencies and complete the project synchronization.
-3.  Set up an Android Virtual Device (AVD) running **Android API 34** (or connect a physical Android device via USB/Wi-Fi Debugging).
-4.  Execute the build by clicking the **Run 'app'** button (or pressing `Shift + F10`), or run via terminal:
-    ```bash
-    ./gradlew assembleDebug
-    ./gradlew installDebug
-    ```
+You can also press **Run** in Android Studio.
 
 ---
 
-## 6. Author & Credits
+## 7. Known Limitations
 
-<div align="center">
+- This is an internship prototype. It has not been used for real plant operations.
+- The role comes from the employee ID prefix, so security depends fully on the Firestore rules. These need an independent review before any real use.
+- GPS checks can be faked on rooted or modified phones.
+- Update speed and notification delay have not been measured.
 
-**NALCO CONNECT - Logistics & Industrial Safety Platform**  
-*Conceptualized, architected, and developed during a Software Engineering Internship at*  
-**National Aluminium Company Limited (NALCO)**
-
----
-
-**Developed by Rahul Satpathy**  
-Senior Software Engineer & Developer Advocate
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com)
-[![Contact](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:contact@example.com)
-
-</div>
+### Next Steps
+- Add unit and UI tests
+- Get the security rules reviewed
+- Add offline support for weak network areas
+- Test with real users at the plant
 
 ---
 
-> [!IMPORTANT]
-> **Enterprise Proprietary Notice**: This application architecture and system design were developed specifically for enterprise industrial operations at NALCO. Security policies, geofenced boundaries, and real-time telemetry protocols are strictly enforced for authorized personnel only.
+## 8. Author
+
+**NALCO Connect**
+*Designed and built during an internship at the System Department, National Aluminium Company Limited (NALCO), Damanjodi.*
+
+**Developed by Rahul Satpathy**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rahul-satpathy-46119a367/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/razz0520)
+
+### 🙏 Acknowledgements
+
+Thanks to **Chandra Shekhar Soni**, Senior Manager (System Department), NALCO, for guidance and support during the internship, and to the System Department team.
 
 ---
+
+> **Note:** This project was built for learning. It does not contain NALCO's real employee data, plant boundaries, or internal security settings. All sample data is made up.
